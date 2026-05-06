@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tela de login discreta versão 3: mais discreta que os homi de preto</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS';
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #141414;
+        }
+
+        img {
+            width: 30vh;
+            height: auto;
+            margin-bottom: 5rem;
+            margin-top: 4rem;
+        }
+        
+        .container {
+            padding: 30px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        
+        button {
+            background-color: #2e7d32;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        
+        button.limpar {
+            background-color: #636363;
+        }
+        
+        
+        .mensagem {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .erro {
+            background-color: #ffebee;
+            color: #c62828;
+            border-left: 4px solid #c62828;
+        }
+        
+        .sucesso {
+            background-color: #e8f5e8;
+            color: #2e7d32;
+            border-left: 4px solid #2e7d32;
+        }
+        
+        .info {
+            background-color: #e3f2fd;
+            color: #1565c0;
+            border-left: 4px solid #1565c0;
+        }
+        
+        .contador {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Opa! Parece que você está acessando uma página protegida</h2>
+
+        <img src="assets/Hachune_Miku_infobox_size.webp" alt="">
+        
+        <label for="texto">Para sabermos que você é quem achamos que é, digite aqui as 3 chaves ultrasecretas (dica: não é feldspato)</label>
+        <input type="text" id="texto" placeholder="'feldspato'">
+        
+        <div class="contador" id="contador">0 caracteres</div>
+        
+        <div>
+            <button onclick="validarTexto()">Verificar</button>
+            <button onclick="limparTudo()" class="limpar">Limpar</button>
+        </div>
+        
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        // Elementos do DOM
+        const inputTexto = document.getElementById('texto');
+        const resultadoDiv = document.getElementById('resultado');
+        const contadorSpan = document.getElementById('contador');
+
+        // Evento para contar caracteres em tempo real
+        inputTexto.addEventListener('input', function() {
+            const texto = this.value;
+            const qtdCaracteres = texto.length;
+            contadorSpan.textContent = `${qtdCaracteres} caractere${qtdCaracteres !== 1 ? 's' : ''}`;
+            
+            // Limpa mensagens anteriores enquanto digita
+            if (resultadoDiv.innerHTML !== '') {
+                resultadoDiv.innerHTML = '';
+            }
+        });
+
+        function validarTexto() {
+            const texto = inputTexto.value;
+            
+            // Verificação 1: Campo vazio
+            if (texto.trim() === '') {
+                mostrarMensagem('Por favor, preencha o campo de texto!', 'info');
+                return false;
+            }
+
+            if (texto.trim().toLowerCase() === 'feldspato') {
+                mostrarMensagem('Meio que não era essa senha mesmo... mas ei! É bom ver você se exercitando', 'sucesso');
+                return false;
+            }
+
+            // senhor v e ris si mo 
+
+            if (texto.trim().toLowerCase() === 'cafe' || texto.trim().toLowerCase() === 'café') {
+                mostrarMensagem('Passe anexado! A chave do primeiro nível é: "snrh"', 'sucesso');
+                return false;
+            }
+
+            if (texto.trim().toLowerCase() === 'zeus') {
+                mostrarMensagem('Passe anexado! A chave do segundo nível é: "eosie"', 'sucesso');
+                return false;
+            }
+
+            if (texto.trim().toLowerCase() === 'marionete') {
+                mostrarMensagem('Passe anexado! A chave do terceiro nível é: "vrismo"', 'sucesso');
+                return false;
+            }
+
+            if (texto.trim().toLowerCase() === 'snrheosievrismo') {
+                window.location.href = "snrheosievrismo.html";
+                
+                return false;
+            }
+
+            if (texto.trim().toLowerCase() === '2026') {
+                window.location.href = "./assets/03139b21f03f65b9efd259db21276600.gif";
+                
+                return false;
+            }
+            
+            
+            // Se passou por todas as verificações
+            const info = {
+                textoOriginal: texto,
+                qtdCaracteres: texto.length,
+                qtdPalavras: palavras.filter(p => p !== '').length,
+                maiusculo: texto.toUpperCase(),
+                minusculo: texto.toLowerCase()
+            };
+            
+            mostrarMensagem(
+                `✅ Texto válido!<br><br>
+                <strong>Informações:</strong><br>
+                • Caracteres: ${info.qtdCaracteres}<br>
+                • Palavras: ${info.qtdPalavras}<br>
+                • MAIÚSCULO: ${info.maiusculo}<br>
+                • minúsculo: ${info.minusculo}`,
+                'sucesso'
+            );
+            
+            return true;
+        }
+        
+        function limparTudo() {
+            inputTexto.value = '';
+            contadorSpan.textContent = '0 caracteres';
+            resultadoDiv.innerHTML = '';
+            inputTexto.focus();
+            mostrarMensagem('Campo limpo! Digite um novo texto.', 'info');
+        }
+        
+        function mostrarMensagem(mensagem, tipo) {
+            resultadoDiv.innerHTML = `<div class="mensagem ${tipo}">${mensagem}</div>`;
+            
+            // Remove mensagem de informação após 3 segundos
+            if (tipo === 'info') {
+                setTimeout(() => {
+                    if (resultadoDiv.innerHTML.includes(mensagem)) {
+                        resultadoDiv.innerHTML = '';
+                    }
+                }, 3000);
+            }
+        }
+        
+        // Permite enviar com a tecla Enter
+        inputTexto.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                validarTexto();
+            }
+        });
+    </script>
+</body>
+</html>
